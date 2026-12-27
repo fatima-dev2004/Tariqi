@@ -1,0 +1,64 @@
+{
+  "name": "tariqi-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "cross-env NODE_TLS_REJECT_UNAUTHORIZED=0 expo start",
+    "android": "cross-env NODE_TLS_REJECT_UNAUTHORIZED=0 expo start --android",
+    "ios": "cross-env NODE_TLS_REJECT_UNAUTHORIZED=0 expo start --ios",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "doctor": "npx expo-doctor"
+  },
+  "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.1",
+    "@expo/metro-runtime": "~58.0.17",
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-navigation/bottom-tabs": "^7.4.0",
+    "@react-navigation/native": "^7.1.8",
+    "@react-navigation/native-stack": "^7.3.16",
+    "axios": "^1.12.2",
+    "babel-preset-expo": "~58.0.0",
+    "expo": "~58.1.1",
+    "expo-constants": "~58.0.16",
+    "expo-device": "~58.0.5",
+    "expo-font": "~58.0.12",
+    "expo-haptics": "~58.0.8",
+    "expo-image-picker": "~58.0.10",
+    "expo-linear-gradient": "~58.0.4",
+    "expo-location": "~58.0.24",
+    "expo-notifications": "~58.1.11",
+    "expo-secure-store": "~58.0.3",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.5",
+    "leaflet": "^1.9.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-maps": "1.29.11",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "^0.21.0",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@types/jest": "30.0.0",
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "cross-env": "^10.1.0",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.0",
+    "typescript": "~6.0.3"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "testMatch": [
+      "**/__tests__/**/*.test.ts"
+    ]
+  }
+}

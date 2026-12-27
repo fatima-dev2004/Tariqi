@@ -1,0 +1,13 @@
+import os
+
+MODEL_ID = os.getenv(
+    "TARIQI_CLASSIFIER_MODEL_ID",
+    "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+)
+MODEL_REVISION = os.getenv(
+    "TARIQI_CLASSIFIER_MODEL_REVISION",
+    "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+)
+MODEL_VERSION = f"{MODEL_ID}@{MODEL_REVISION}"
+INTERNAL_TOKEN = os.getenv("AI_INTERNAL_TOKEN", "")
+MAX_DESCRIPTION_LENGTH = 1000

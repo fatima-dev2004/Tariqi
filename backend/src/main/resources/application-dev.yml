@@ -1,0 +1,5 @@
+# Profil de développement : journaux SQL détaillés
+logging:
+  level:
+    ma.tariqi: DEBUG
+    org.hibernate.SQL: DEBUG

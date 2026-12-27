@@ -1,0 +1,49 @@
+name: tariqi-check-20261220213802
+# Lancement complet : docker compose --env-file backend/.env up --build
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: tariqi
+      POSTGRES_USER: ${DB_USERNAME:-tariqi}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Définissez DB_PASSWORD dans backend/.env}
+    ports:
+      - "${DB_HOST_PORT:-5435}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ${DB_USERNAME:-tariqi} -d tariqi"]
+      interval: 5s
+      start_period: 180s
+      retries: 10
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: backend/.env
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/tariqi
+      AI_CLASSIFICATION_URL: http://ai-classifier:8000
+      AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:?Définissez AI_INTERNAL_TOKEN dans backend/.env}
+    ports:
+      - "8082:8080"
+    volumes:
+      - uploads:/app/uploads
+
+  ai-classifier:
+    build: ./ai-service
+    environment:
+      AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:?Définissez AI_INTERNAL_TOKEN dans backend/.env}
+      TARIQI_CLASSIFIER_MODEL_ID: MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli
+      TARIQI_CLASSIFIER_MODEL_REVISION: 0a71e92a985b6e1ad1828cf67ce9c459639c1dca
+    expose:
+      - "8000"
+    volumes:
+      - ai-model-cache:/models
+
+volumes:
+  pgdata:
+  uploads:
+  ai-model-cache:

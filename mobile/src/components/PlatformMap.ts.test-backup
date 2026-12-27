@@ -1,0 +1,20 @@
+/**
+ * Platform-specific map component
+ * 
+ * TypeScript will automatically resolve to:
+ * - PlatformMap.native.tsx for iOS/Android (uses react-native-maps)
+ * - PlatformMap.web.tsx for web (custom implementation)
+ */
+
+// Re-export the default MapView component
+export { default } from './PlatformMap.native';
+
+// Re-export types from react-native-maps
+export type { Region } from 'react-native-maps';
+
+// Re-export map components
+export { Marker, Polyline, UrlTile } from 'react-native-maps';
+
+// MapView type (special handling needed for default export type)
+import type MapViewType from 'react-native-maps';
+export type MapView = typeof MapViewType;

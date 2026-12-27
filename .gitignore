@@ -1,0 +1,32 @@
+# Backend
+backend/target/
+backend/uploads/
+backend/.env
+# Mobile
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/.env
+mobile/ios/
+mobile/android/
+# Divers
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Configurations locales et secrets
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.key
+
+.env
+node_modules/
+target/
+.expo/
+__pycache__/
+
+dist-web/
